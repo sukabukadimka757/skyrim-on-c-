@@ -1,0 +1,22 @@
+name: Build PC EXE
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compile C++
+        run: g++ main.cpp -o SkyrimOblivionCpp.exe -O2 -mwindows -lopengl32 -lglu32 -lgdi32 -luser32 -static
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: SkyrimOblivionCpp-PC
+          path: SkyrimOblivionCpp.exe
